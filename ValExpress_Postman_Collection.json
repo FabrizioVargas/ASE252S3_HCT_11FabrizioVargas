@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "ValExpress API - HACKATHON ASE252S3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Listar envíos activos (ordenados reciente primero)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/envios"
+      }
+    },
+    {
+      "name": "2. Filtrar por búsqueda y ubicación",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/envios?q=VAL&departamento=Lima&provincia=Cañete"
+      }
+    },
+    {
+      "name": "3. Registrar nuevo envío",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoSeguimiento\": \"VAL-2026-0999\",\n  \"nombreRemitente\": \"Empresa Prueba SAC\",\n  \"nombreDestinatario\": \"Juan Carlos Pérez Gómez\",\n  \"documentoDestinatario\": \"71234569\",\n  \"telefonoContacto\": \"987654320\",\n  \"pesoKg\": 3.25,\n  \"tipoServicio\": \"Express\",\n  \"departamento\": \"Lima\",\n  \"provincia\": \"Cañete\",\n  \"distrito\": \"San Vicente de Cañete\",\n  \"direccionEntrega\": \"Av. Mariscal Benavides 512\",\n  \"referencia\": \"Frente a la plaza\",\n  \"estadoEnvio\": \"pendiente\"\n}"
+        },
+        "url": "{{baseUrl}}/api/envios"
+      }
+    },
+    {
+      "name": "4. Actualizar envío por ID",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoSeguimiento\": \"VAL-2026-0999\",\n  \"nombreRemitente\": \"Empresa Prueba SAC\",\n  \"nombreDestinatario\": \"Juan Carlos Pérez Gómez\",\n  \"documentoDestinatario\": \"71234569\",\n  \"telefonoContacto\": \"987654320\",\n  \"pesoKg\": 4.10,\n  \"tipoServicio\": \"Prioritario\",\n  \"departamento\": \"Lima\",\n  \"provincia\": \"Cañete\",\n  \"distrito\": \"Imperial\",\n  \"direccionEntrega\": \"Jr. 2 de Mayo 350\",\n  \"referencia\": \"Actualizado\",\n  \"estadoEnvio\": \"en tránsito\"\n}"
+        },
+        "url": "{{baseUrl}}/api/envios/1"
+      }
+    },
+    {
+      "name": "5. Eliminación lógica",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/envios/1/eliminar"
+      }
+    },
+    {
+      "name": "6. Restauración lógica",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/envios/1/restaurar"
+      }
+    },
+    {
+      "name": "7. Importar CSV / Excel (12 registros)",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "Database/plantilla_importacion_12_envios.csv"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/envios/importar"
+      }
+    },
+    {
+      "name": "8. Exportar Excel (.xlsx)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/envios/exportar/excel"
+      }
+    },
+    {
+      "name": "9. Exportar PDF (.pdf)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/envios/exportar/pdf"
+      }
+    }
+  ]
+}

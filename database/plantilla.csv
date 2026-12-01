@@ -1,0 +1,13 @@
+codigo_seguimiento,nombre_remitente,nombre_destinatario,documento_destinatario,telefono_contacto,peso_kg,tipo_servicio,departamento,provincia,distrito,direccion_entrega,referencia,estado_envio
+VAL-CSV-0101,Textiles del Sur SAC,Luis Alberto Gómez,72345611,987111222,1.80,Express,Lima,Cañete,San Vicente de Cañete,Av. Benavides 510,Frente al banco,pendiente
+VAL-CSV-0102,Grupo Norte EIRL,Rosa María Castro,45612389,987222333,4.50,Estándar,Lima,Cañete,Imperial,Jr. Sucre 214,Puerta azul,en tránsito
+VAL-CSV-0103,ElectroPerú SAC,Carlos Manuel Díaz,74125896,987333444,0.95,Mismo Día,Lima,Lima,Miraflores,Av. Larco 880,Recepción piso 1,entregado
+VAL-CSV-0104,AgroValle SRL,Elena Patricia Vega,41236985,987444555,9.20,Prioritario,Lima,Cañete,Mala,Av. Marchand 105,Al lado de botica,pendiente
+VAL-CSV-0105,Inversiones Sol,Miguel Ángel Torres,76985412,987555666,3.10,Express,Arequipa,Arequipa,Yanahuara,Calle Misti 302,Casa 2 pisos,en tránsito
+VAL-CSV-0106,Librería Moderna,Carmen Sofía Rojas,48521479,987666777,2.25,Estándar,Cusco,Cusco,Wanchaq,Av. Huayruropata 440,Local comercial,pendiente
+VAL-CSV-0107,Moda Express SAC,Fernando José Paredes,75315948,987777888,1.40,Mismo Día,Lima,Lima,San Isidro,Av. Javier Prado 1240,Torre A piso 4,entregado
+VAL-CSV-0108,Ferretería Central,Patricia Luz Mendoza,42987654,987888999,14.60,Estándar,La Libertad,Trujillo,Víctor Larco Herrera,Av. Fátima 612,Portón negro,en tránsito
+VAL-CSV-0109,Salud Total EIRL,Ricardo David Chávez,78945612,987999000,2.75,Prioritario,Piura,Piura,Castilla,Av. Ramón Castilla 290,Cerca al puente,pendiente
+VAL-CSV-0110,Distribuidora Lima,Gabriela Andrea León,46543218,986111222,5.30,Express,Lima,Cañete,Chilca,Av. Antigua Panamericana 330,,pendiente
+VAL-CSV-0111,TechAndes SAC,Andrés Felipe Flores,73698521,986222333,3.90,Prioritario,Lima,Lima,Santiago de Surco,Av. Caminos del Inca 910,Condominio Sur,en tránsito
+VAL-CSV-0112,Comercial Pacífico,Valeria Lucía Salazar,49517532,986333444,6.15,Estándar,Arequipa,Arequipa,Cayma,Av. Trinidad Morán 255,Referencia óvalo,pendiente
