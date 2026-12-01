@@ -1,0 +1,246 @@
+.table-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0 6px 20px;
+  box-shadow: none;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.toolbar-top {
+  margin-bottom: 14px;
+}
+
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 145px;
+}
+
+.filter-item.search-box {
+  flex: 1;
+  min-width: 240px;
+}
+
+.filter-item label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #444444;
+}
+
+.filter-item input,
+.filter-item select {
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #222222;
+}
+
+.checkbox-inactivos {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #444444;
+  padding-bottom: 8px;
+  cursor: pointer;
+}
+
+.filter-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-filter,
+.btn-clear {
+  border: none;
+  border-radius: 4px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-filter {
+  background: #123eff;
+  color: #ffffff;
+}
+
+.btn-clear {
+  background: #dedede;
+  color: #333333;
+}
+
+.actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0 16px;
+  border-top: 0;
+}
+
+.reports-group,
+.prototype-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-report {
+  border: none;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #333333;
+  background: #dedede;
+}
+
+.btn-proto {
+  background: #dedede;
+  color: #333333;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-proto:hover:not(:disabled) {
+  background: #cccccc;
+}
+
+.btn-proto.danger:hover:not(:disabled) {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.btn-proto.restore:hover:not(:disabled) {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.btn-proto:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  flex: 1;
+  min-height: 160px;
+  border: 1px solid #cccccc;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead th {
+  background: #858585;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 9px 10px;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #dddddd;
+  border-right: 1px solid #eeeeee;
+  vertical-align: top;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background: #f5f5f5;
+}
+
+tbody tr.selected-row {
+  background: #e9f1ff;
+}
+
+tbody tr.inactive-row {
+  opacity: 0.6;
+  background: #f5f5f5;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-transito {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-entregado {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-cancelado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px;
+  color: #666666;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .table-card {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .actions-bar,
+  .reports-group,
+  .prototype-actions {
+    width: 100%;
+  }
+
+  .prototype-actions {
+    justify-content: flex-end;
+  }
+}

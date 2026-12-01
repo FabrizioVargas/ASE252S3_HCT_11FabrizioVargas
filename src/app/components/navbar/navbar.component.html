@@ -1,0 +1,19 @@
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" routerLink="/">
+      <span class="brand-badge">VE</span>
+      <span class="brand-text">ValExpress</span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/" fragment="servicios">Servicios</a>
+      <a routerLink="/" fragment="nosotros">Nosotros</a>
+      <a routerLink="/" fragment="contacto">Contacto</a>
+    </nav>
+
+    <a class="nav-cta" routerLink="/envios" routerLinkActive="active-cta">
+      Sistema de Envíos
+    </a>
+  </div>
+</header>

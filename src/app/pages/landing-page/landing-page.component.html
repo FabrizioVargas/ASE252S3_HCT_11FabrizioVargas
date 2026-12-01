@@ -1,0 +1,115 @@
+<div class="landing-shell">
+  <!-- 1. HERO -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="hero-tag">PLATAFORMA LOGÍSTICA VALEXPRESS</span>
+      <h1>Digitaliza, rastrea y gestiona cada envío sin errores</h1>
+      <p>
+        Centraliza el registro de remitentes, destinatarios, ubicaciones por departamento/provincia/distrito,
+        importación masiva CSV/Excel y reportes PDF en tiempo real.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-hero-primary" routerLink="/envios">Ir al Sistema de Envíos</a>
+        <a class="btn-hero-secondary" href="#servicios">Explorar Servicios</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <strong>100%</strong>
+        <span>Trazabilidad por código único</span>
+      </div>
+      <div class="stat-card">
+        <strong>4 Estados</strong>
+        <span>Pendiente, En tránsito, Entregado, Cancelado</span>
+      </div>
+      <div class="stat-card">
+        <strong>PDF / XLSX</strong>
+        <span>Reportes e importación masiva</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SERVICIOS -->
+  <section id="servicios" class="section-block">
+    <div class="section-head">
+      <span>NUESTROS SERVICIOS</span>
+      <h2>Modalidades diseñadas para cada entrega</h2>
+    </div>
+
+    <div class="services-grid">
+      @for (s of servicios; track s.titulo) {
+        <article class="service-card">
+          <span class="service-time">{{ s.tiempo }}</span>
+          <h3>{{ s.titulo }}</h3>
+          <p>{{ s.detalle }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- 3. NOSOTROS -->
+  <section id="nosotros" class="about-section">
+    <div class="about-text">
+      <span>SOBRE VALEXPRESS</span>
+      <h2>De hojas manuales a una arquitectura empresarial en 3 capas</h2>
+      <p>
+        ValExpress modernizó su operación reemplazando registros manuales propensos a duplicidad
+        por una plataforma construida con <strong>Angular</strong>, <strong>Spring Boot (JDK 25)</strong>
+        y <strong>Microsoft SQL Server</strong>.
+      </p>
+      <ul>
+        <li>Validación automática de documentos, teléfonos y pesos en kg.</li>
+        <li>Eliminación y restauración lógica sin pérdida de historial.</li>
+        <li>Filtros avanzados por código, destinatario y ubicación geográfica.</li>
+      </ul>
+    </div>
+    <div class="about-panel">
+      <h3>Cobertura Activa</h3>
+      <p>Lima • Cañete • Arequipa • Cusco • La Libertad • Piura</p>
+      <a class="btn-link" routerLink="/envios">Ver envíos registrados →</a>
+    </div>
+  </section>
+
+  <!-- 4. CTA -->
+  <section class="cta-banner">
+    <div>
+      <h2>¿Listo para registrar o consultar tus envíos?</h2>
+      <p>Accede al panel maestro CRUD para crear, editar, filtrar, importar o exportar reportes al instante.</p>
+    </div>
+    <a class="btn-cta-white" routerLink="/envios">Abrir Panel de Envíos</a>
+  </section>
+
+  <!-- 5. CONTACTO -->
+  <section id="contacto" class="section-block contact-grid">
+    <div class="contact-info">
+      <span>CONTACTO</span>
+      <h2>Comunícate con nuestra central logística</h2>
+      <p>Atención operativa de lunes a sábado de 8:00 a.m. a 7:00 p.m.</p>
+      <div class="contact-items">
+        <div><strong>Sede Central:</strong> Av. Mariscal Benavides 415, San Vicente de Cañete</div>
+        <div><strong>Teléfono:</strong> (01) 581-2490 / +51 987 654 321</div>
+        <div><strong>Correo:</strong> operaciones&#64;valexpress.pe</div>
+      </div>
+    </div>
+
+    <form class="contact-form" (ngSubmit)="enviarConsulta()">
+      <label>
+        Nombre completo
+        <input type="text" name="nombreContacto" [(ngModel)]="nombreContacto" required placeholder="Tu nombre" />
+      </label>
+      <label>
+        Correo electrónico
+        <input type="email" name="correoContacto" [(ngModel)]="correoContacto" required placeholder="correo@empresa.com" />
+      </label>
+      <label>
+        Mensaje
+        <textarea name="mensajeContacto" [(ngModel)]="mensajeContacto" rows="3" required placeholder="Cuéntanos sobre tu envío..."></textarea>
+      </label>
+      <button type="submit">Enviar mensaje</button>
+      @if (enviado) {
+        <p class="contact-ok">¡Mensaje recibido! Nuestro equipo se pondrá en contacto contigo.</p>
+      }
+    </form>
+  </section>
+</div>

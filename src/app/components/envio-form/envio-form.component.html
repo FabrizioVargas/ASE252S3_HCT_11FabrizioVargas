@@ -1,0 +1,196 @@
+<section class="form-card">
+  <div class="form-header">
+    <div>
+      <h2 class="form-title">{{ modoEdicion ? 'Editar envío' : 'Nuevo envío' }}</h2>
+    </div>
+
+    <div class="header-actions">
+      @if (modoEdicion) {
+        <button type="button" class="btn-secondary" (click)="cancelar()" [disabled]="guardando">
+          CANCELAR
+        </button>
+      } @else {
+        <button type="button" class="btn-secondary" (click)="limpiar()" [disabled]="guardando">
+          LIMPIAR
+        </button>
+      }
+      <button
+        type="button"
+        class="btn-primary-pill"
+        (click)="enviarFormulario()"
+        [disabled]="guardando">
+        {{ guardando ? 'GUARDANDO...' : (modoEdicion ? 'ACTUALIZAR' : 'REGISTRAR ENVÍO') }}
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()" novalidate>
+    <div class="fields-grid four-cols">
+      <div class="field-group">
+        <label for="nombreDestinatario">NOMBRE DEL DESTINATARIO *</label>
+        <input
+          id="nombreDestinatario"
+          type="text"
+          formControlName="nombreDestinatario"
+          placeholder="Ej. Fabrizio Vargas"
+          [class.invalid]="campoInvalido('nombreDestinatario')" />
+        @if (campoInvalido('nombreDestinatario')) {
+          <small class="error-msg">{{ mensajeError('nombreDestinatario') }}</small>
+        }
+      </div>
+
+      <div class="field-group">
+        <label for="telefonoContacto">TELÉFONO DE CONTACTO *</label>
+        <input
+          id="telefonoContacto"
+          type="text"
+          formControlName="telefonoContacto"
+          placeholder="Ej. 987654321"
+          [class.invalid]="campoInvalido('telefonoContacto')" />
+        @if (campoInvalido('telefonoContacto')) {
+          <small class="error-msg">{{ mensajeError('telefonoContacto') }}</small>
+        }
+      </div>
+
+      <div class="field-group">
+        <label for="tipoDocumento">TIPO DE DOCUMENTO *</label>
+        <select id="tipoDocumento" formControlName="tipoDocumento">
+          @for (td of tiposDocumento; track td) {
+            <option [value]="td">{{ td }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="documentoDestinatario">NÚMERO DE DOCUMENTO *</label>
+        <input
+          id="documentoDestinatario"
+          type="text"
+          formControlName="documentoDestinatario"
+          placeholder="Ej. 60931521"
+          [class.invalid]="campoInvalido('documentoDestinatario')" />
+        @if (campoInvalido('documentoDestinatario')) {
+          <small class="error-msg">{{ mensajeError('documentoDestinatario') }}</small>
+        }
+      </div>
+
+      <div class="field-group">
+        <label for="telefonoContacto">TELÉFONO DE CONTACTO *</label>
+        <input
+          id="telefonoContacto"
+          type="text"
+          formControlName="telefonoContacto"
+          placeholder="Ej. 987654321"
+          [class.invalid]="campoInvalido('telefonoContacto')" />
+        @if (campoInvalido('telefonoContacto')) {
+          <small class="error-msg">{{ mensajeError('telefonoContacto') }}</small>
+        }
+      </div>
+    </div>
+
+    <div class="fields-grid five-cols">
+      <div class="field-group">
+        <label>FECHA DE REGISTRO</label>
+        <input type="text" [value]="fechaRegistroTexto" readonly class="readonly-input" />
+      </div>
+
+      <div class="field-group">
+        <label for="departamento">DEPARTAMENTO *</label>
+        <select id="departamento" formControlName="departamento" (change)="alCambiarDepartamento()">
+          @for (dep of departamentos; track dep) {
+            <option [value]="dep">{{ dep }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="provincia">PROVINCIA *</label>
+        <select id="provincia" formControlName="provincia" (change)="alCambiarProvincia()">
+          @for (prov of provinciasDisponibles; track prov) {
+            <option [value]="prov">{{ prov }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="distrito">DISTRITO *</label>
+        <select id="distrito" formControlName="distrito">
+          @for (dist of distritosDisponibles; track dist) {
+            <option [value]="dist">{{ dist }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="direccionEntrega">DIRECCIÓN *</label>
+        <input
+          id="direccionEntrega"
+          type="text"
+          formControlName="direccionEntrega"
+          placeholder="Ej. Av. Mariscal Benavides 415"
+          [class.invalid]="campoInvalido('direccionEntrega')" />
+        @if (campoInvalido('direccionEntrega')) {
+          <small class="error-msg">{{ mensajeError('direccionEntrega') }}</small>
+        }
+      </div>
+    </div>
+
+    <button class="extra-toggle" type="button" (click)="alternarDatosAdicionales()">
+      {{ mostrarDatosAdicionales ? 'Ocultar datos adicionales' : 'Datos adicionales' }}
+    </button>
+
+    @if (mostrarDatosAdicionales) {
+      <div class="fields-grid four-cols extra-fields">
+        <div class="field-group">
+          <label for="codigoSeguimiento">CÓDIGO DE SEGUIMIENTO *</label>
+          <input id="codigoSeguimiento" type="text" formControlName="codigoSeguimiento"
+            placeholder="VAL-2026-0100" [class.invalid]="campoInvalido('codigoSeguimiento')" />
+          @if (campoInvalido('codigoSeguimiento')) {
+            <small class="error-msg">{{ mensajeError('codigoSeguimiento') }}</small>
+          }
+        </div>
+
+        <div class="field-group">
+          <label for="nombreRemitente">NOMBRE DEL REMITENTE *</label>
+          <input id="nombreRemitente" type="text" formControlName="nombreRemitente"
+            placeholder="Nombre del remitente" [class.invalid]="campoInvalido('nombreRemitente')" />
+          @if (campoInvalido('nombreRemitente')) {
+            <small class="error-msg">{{ mensajeError('nombreRemitente') }}</small>
+          }
+        </div>
+
+        <div class="field-group">
+          <label for="pesoKg">PESO (KG) *</label>
+          <input id="pesoKg" type="number" step="0.01" min="0.01" formControlName="pesoKg"
+            placeholder="Ej. 2.50" [class.invalid]="campoInvalido('pesoKg')" />
+          @if (campoInvalido('pesoKg')) {
+            <small class="error-msg">{{ mensajeError('pesoKg') }}</small>
+          }
+        </div>
+
+        <div class="field-group">
+          <label for="tipoServicio">TIPO DE SERVICIO *</label>
+          <select id="tipoServicio" formControlName="tipoServicio">
+            @for (serv of tiposServicio; track serv) {
+              <option [value]="serv">{{ serv }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="estadoEnvio">ESTADO DEL ENVÍO *</label>
+          <select id="estadoEnvio" formControlName="estadoEnvio">
+            @for (est of estadosEnvio; track est) {
+              <option [value]="est">{{ est }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="referencia">REFERENCIA</label>
+          <input id="referencia" type="text" formControlName="referencia" placeholder="Opcional" />
+        </div>
+      </div>
+    }
+  </form>
+</section>

@@ -1,0 +1,40 @@
+<div class="page-shell">
+  <header class="top-banner">
+    <h1>Gestión de envíos</h1>
+  </header>
+
+  @if (mensajeExito) {
+    <div class="alert success">
+      <span>{{ mensajeExito }}</span>
+      <button type="button" (click)="mensajeExito = ''">×</button>
+    </div>
+  }
+
+  @if (mensajeError) {
+    <div class="alert error">
+      <span>{{ mensajeError }}</span>
+      <button type="button" (click)="mensajeError = ''">×</button>
+    </div>
+  }
+
+  <app-envio-form
+    [envioSeleccionado]="envioSeleccionado"
+    [modoEdicion]="modoEdicion"
+    [guardando]="guardando"
+    (guardar)="alGuardar($event)"
+    (cancelarEdicion)="alCancelarEdicion()">
+  </app-envio-form>
+
+  <app-envio-tabla
+    [envios]="envios"
+    [envioSeleccionado]="envioSeleccionado"
+    [cargando]="cargando"
+    (seleccionar)="alSeleccionar($event)"
+    (editar)="alIniciarEdicion($event)"
+    (eliminar)="alEliminar($event)"
+    (restaurar)="alRestaurar($event)"
+    (filtrar)="cargarEnvios($event)"
+    (exportarPdf)="alExportarPdf($event)"
+    (exportarExcel)="alExportarExcel($event)">
+  </app-envio-tabla>
+</div>

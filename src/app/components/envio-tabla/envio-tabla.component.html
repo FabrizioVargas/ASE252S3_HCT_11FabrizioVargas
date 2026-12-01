@@ -1,0 +1,102 @@
+<section class="table-card">
+  <div class="toolbar-top">
+    <div class="filters-row">
+      <div class="filter-item search-box">
+        <label for="filtroQ">BUSCAR</label>
+        <input
+          id="filtroQ"
+          type="text"
+          [(ngModel)]="filtroQ"
+          (keyup.enter)="emitirFiltros()"
+          placeholder="Código, destinatario o documento" />
+      </div>
+
+      <label class="checkbox-inactivos">
+        <input type="checkbox" [(ngModel)]="incluirInactivos" (change)="emitirFiltros()" />
+        <span>Ver inactivos</span>
+      </label>
+
+      <div class="filter-btns">
+        <button type="button" class="btn-filter" (click)="emitirFiltros()">BUSCAR</button>
+        <button type="button" class="btn-clear" (click)="limpiarFiltros()">LIMPIAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions-bar">
+    <div class="reports-group">
+      <button type="button" class="btn-report pdf" (click)="exportarPdf.emit(filtrosActuales)">
+        PDF
+      </button>
+      <button type="button" class="btn-report excel" (click)="exportarExcel.emit(filtrosActuales)">
+        EXCEL
+      </button>
+    </div>
+
+    <div class="prototype-actions">
+      <button
+        type="button"
+        class="btn-proto danger"
+        [disabled]="!envioSeleccionado || envioSeleccionado.estadoRegistro === false"
+        (click)="envioSeleccionado && eliminar.emit(envioSeleccionado)">
+        ELIMINAR
+      </button>
+      <button
+        type="button"
+        class="btn-proto"
+        [disabled]="!envioSeleccionado"
+        (click)="envioSeleccionado && editar.emit(envioSeleccionado)">
+        EDITAR
+      </button>
+      <button
+        type="button"
+        class="btn-proto restore"
+        [disabled]="!envioSeleccionado || envioSeleccionado.estadoRegistro !== false"
+        (click)="envioSeleccionado && restaurar.emit(envioSeleccionado)">
+        RESTAURAR
+      </button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>CÓDIGO DE SEGUIMIENTO</th>
+          <th>NOMBRE DEL DESTINATARIO</th>
+          <th>NÚMERO DE CONTACTO</th>
+          <th>DIRECCIÓN DE ENTREGA</th>
+          <th>ESTADO</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (cargando) {
+          <tr>
+            <td colspan="5" class="empty-state">Cargando envíos...</td>
+          </tr>
+        } @else if (envios.length === 0) {
+          <tr>
+            <td colspan="5" class="empty-state">No hay envíos para mostrar.</td>
+          </tr>
+        } @else {
+          @for (item of envios; track item.idEnvio ?? item.codigoSeguimiento) {
+            <tr
+              [class.selected-row]="envioSeleccionado?.idEnvio === item.idEnvio"
+              [class.inactive-row]="item.estadoRegistro === false"
+              (click)="seleccionar.emit(item)">
+              <td>{{ item.codigoSeguimiento }}</td>
+              <td>{{ item.nombreDestinatario }}</td>
+              <td>{{ item.telefonoContacto }}</td>
+              <td>{{ item.direccionEntrega }}</td>
+              <td>
+                <span class="status-pill" [ngClass]="claseEstadoEnvio(item.estadoEnvio)">
+                  {{ item.estadoRegistro === false ? 'Inactivo' : item.estadoEnvio }}
+                </span>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
